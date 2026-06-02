@@ -1,8 +1,7 @@
 {
-  "/not-found": "app/not-found.js",
   "/page": "app/page.js",
   "/auth/page": "app/auth/page.js",
-  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/nuevo-terreno/page": "app/dashboard/nuevo-terreno/page.js",
   "/admin/dashboard/page": "app/admin/dashboard/page.js",
-  "/dashboard/nuevo-terreno/page": "app/dashboard/nuevo-terreno/page.js"
+  "/dashboard/page": "app/dashboard/page.js"
 }

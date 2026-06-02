@@ -1,8 +1,14 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
+import { Menu, X } from "lucide-react";
 import Hero from "@/components/Hero";
 import PropertyGrid from "@/components/PropertyGrid";
 
 export default function Home() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
     <main className="min-h-screen bg-white selection:bg-primary-100 selection:text-primary-900">
       <nav className="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-lg border-b border-gray-100">
@@ -12,13 +18,38 @@ export default function Home() {
             Terrefor
           </Link>
           
+          {/* Desktop Menu */}
           <div className="hidden md:flex items-center gap-8 font-bold text-navy-900">
             <Link href="/dashboard" className="hover:text-primary-600 transition-colors">Vender</Link>
             <Link href="/" className="hover:text-primary-600 transition-colors">Comprar</Link>
             <Link href="/admin/dashboard" className="hover:text-primary-600 transition-colors">Trámites locales</Link>
             <Link href="/auth" className="bg-navy-950 text-white px-6 py-2.5 rounded-xl hover:bg-navy-800 transition-all">Ingresar</Link>
           </div>
+
+          {/* Mobile Menu Button */}
+          <button 
+            className="md:hidden p-2 text-navy-950"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
         </div>
+
+        {/* Mobile Dropdown */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-b border-gray-100 p-4 space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+            <Link href="/dashboard" className="block font-bold text-navy-900 px-4 py-2 hover:bg-gray-50 rounded-xl" onClick={() => setIsMenuOpen(false)}>Vender</Link>
+            <Link href="/" className="block font-bold text-navy-900 px-4 py-2 hover:bg-gray-50 rounded-xl" onClick={() => setIsMenuOpen(false)}>Comprar</Link>
+            <Link href="/admin/dashboard" className="block font-bold text-navy-900 px-4 py-2 hover:bg-gray-50 rounded-xl" onClick={() => setIsMenuOpen(false)}>Trámites locales</Link>
+            <Link 
+              href="/auth" 
+              className="block bg-navy-950 text-white text-center px-6 py-3 rounded-xl font-bold"
+              onClick={() => setIsMenuOpen(false)}
+            >
+              Ingresar
+            </Link>
+          </div>
+        )}
       </nav>
 
       <Hero />
