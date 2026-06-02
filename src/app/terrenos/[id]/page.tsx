@@ -159,10 +159,10 @@ export default function PropertyDetail() {
                 </div>
 
                 <div className="pt-6 border-t border-white/10 flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-black">VQ</div>
+                    <div className="w-12 h-12 rounded-full bg-primary-100 flex items-center justify-center text-primary-700 font-black">DQ</div>
                     <div>
-                        <p className="font-bold">Valeria Quiroz</p>
-                        <p className="text-sm text-navy-400">Asesora Inmobiliaria</p>
+                        <p className="font-bold">Diego Quiroz</p>
+                        <p className="text-sm text-navy-400">Asesor Inmobiliario</p>
                     </div>
                 </div>
             </div>
