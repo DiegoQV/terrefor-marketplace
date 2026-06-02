@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/terrenos/[id]/page": "app/terrenos/[id]/page.js",
+  "/auth/page": "app/auth/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/admin/dashboard/page": "app/admin/dashboard/page.js",
+  "/dashboard/nuevo-terreno/page": "app/dashboard/nuevo-terreno/page.js"
+}

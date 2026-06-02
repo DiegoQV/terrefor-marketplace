@@ -1,0 +1,85 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  COMPRADOR
+  VENDEDOR
+  ADMINISTRADOR
+}
+
+enum LegalStatus {
+  SANEADO
+  EN_PROCESO
+  POSESION
+}
+
+enum PublicationStatus {
+  PENDIENTE
+  APROBADO
+  VENDIDO
+}
+
+enum TramitePhase {
+  VALIDACION_LEGAL
+  FIRMA_MINUTA
+  PAGO_IMPUESTOS
+  NOTARIA
+}
+
+model User {
+  id        String    @id @default(cuid())
+  nombre    String
+  correo    String    @unique
+  telefono  String?
+  rol       Role      @default(COMPRADOR)
+  terrenos  Terreno[] @relation("SellerTerrenos")
+  tramites  Tramite[] @relation("BuyerTramites")
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Terreno {
+  id                     String            @id @default(cuid())
+  titulo                 String
+  descripcion            String
+  precio                 Float             // USD
+  area                   Float             // m²
+  region                 String
+  provincia              String
+  distrito               String
+  estado_legal           LegalStatus
+  tiene_agua             Boolean           @default(false)
+  tiene_luz              Boolean           @default(false)
+  tiene_desague          Boolean           @default(false)
+  fotos                  String[]          // Array of URLs
+  documento_propiedad_url String?
+  id_vendedor            String
+  vendedor               User              @relation("SellerTerrenos", fields: [id_vendedor], references: [id])
+  destacado              Boolean           @default(false)
+  estado_publicacion     PublicationStatus @default(PENDIENTE)
+  tramites               Tramite[]
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+}
+
+model Tramite {
+  id                   String       @id @default(cuid())
+  id_terreno           String
+  terreno              Terreno      @relation(fields: [id_terreno], references: [id])
+  id_comprador         String
+  comprador            User         @relation("BuyerTramites", fields: [id_comprador], references: [id])
+  fase_actual          TramitePhase @default(VALIDACION_LEGAL)
+  notas                String?
+  ultima_actualizacion DateTime     @updatedAt
+  createdAt            DateTime     @default(now())
+}
