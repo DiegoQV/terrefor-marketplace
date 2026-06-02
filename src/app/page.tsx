@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import PropertyGrid from "@/components/PropertyGrid";
 
@@ -6,16 +7,16 @@ export default function Home() {
     <main className="min-h-screen bg-white selection:bg-primary-100 selection:text-primary-900">
       <nav className="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-lg border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between">
-          <div className="text-2xl font-black text-navy-950 flex items-center">
+          <Link href="/" className="text-2xl font-black text-navy-950 flex items-center">
             <div className="w-8 h-8 bg-primary-600 rounded-lg mr-2 flex items-center justify-center text-white text-base">T</div>
             Terrefor
-          </div>
+          </Link>
           
           <div className="hidden md:flex items-center gap-8 font-bold text-navy-900">
-            <a href="#" className="hover:text-primary-600 transition-colors">Vender</a>
-            <a href="#" className="hover:text-primary-600 transition-colors">Comprar</a>
-            <a href="#" className="hover:text-primary-600 transition-colors">Trámites locales</a>
-            <a href="#" className="bg-navy-950 text-white px-6 py-2.5 rounded-xl hover:bg-navy-800 transition-all">Ingresar</a>
+            <Link href="/dashboard" className="hover:text-primary-600 transition-colors">Vender</Link>
+            <Link href="/" className="hover:text-primary-600 transition-colors">Comprar</Link>
+            <Link href="/admin/dashboard" className="hover:text-primary-600 transition-colors">Trámites locales</Link>
+            <Link href="/auth" className="bg-navy-950 text-white px-6 py-2.5 rounded-xl hover:bg-navy-800 transition-all">Ingresar</Link>
           </div>
         </div>
       </nav>
